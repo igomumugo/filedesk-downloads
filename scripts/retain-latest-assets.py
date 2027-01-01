@@ -8,7 +8,8 @@ from pathlib import Path
 
 REPOSITORY = "igomumugo/filedesk-downloads"
 API = f"repos/{REPOSITORY}"
-INSTALLERS = ("FileDesk-macOS-AppleSilicon.dmg", "FileDesk-macOS-Intel.dmg")
+UNIVERSAL = "FileDesk-macOS-Universal.dmg"
+LEGACY = ("FileDesk-macOS-AppleSilicon.dmg", "FileDesk-macOS-Intel.dmg")
 
 
 def api(path):
@@ -30,15 +31,17 @@ def version(tag):
 
 def verify_installers(release):
     assets = {asset["name"]: asset for asset in list_all(f"releases/{release['id']}/assets")}
-    expected = {part for name in INSTALLERS for part in (name, name + ".sha256")}
-    if not expected.issubset(assets):
-        raise ValueError("The latest release is missing an installer or checksum.")
+    # Only the transition release retains its previously published processor-specific links.
+    installers = (UNIVERSAL, *LEGACY) if release["tag_name"] == "v1.32" else (UNIVERSAL,)
+    expected = {part for name in installers for part in (name, name + ".sha256")}
+    if expected != set(assets):
+        raise ValueError("Unexpected installer or checksum set on the latest release.")
     with tempfile.TemporaryDirectory() as folder:
         command = ["gh", "release", "download", release["tag_name"], "--repo", REPOSITORY, "--dir", folder]
         for name in sorted(expected):
             command.extend(["--pattern", name])
         subprocess.run(command, check=True)
-        for name in INSTALLERS:
+        for name in installers:
             checksum = (Path(folder) / (name + ".sha256")).read_text().strip()
             with (Path(folder) / name).open("rb") as stream:
                 hasher = hashlib.sha256()
@@ -68,7 +71,7 @@ def main():
             subprocess.run(["gh", "api", "--method", "DELETE", f"{API}/releases/assets/{asset['id']}"], check=True)
             print(f"Removed {release['tag_name']} attachment {asset['name']}", flush=True)
             removed += 1
-    print(f"Verified both installers for {current['tag_name']}. Removed {removed} earlier attachments.")
+    print(f"Verified installers for {current['tag_name']}. Removed {removed} earlier attachments.")
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
 
 여러 폴더를 나란히 열고 파일을 정리할 수 있는 macOS 파일 매니저입니다.
 
-**[설치 파일 다운로드](https://github.com/igomumugo/filedesk-downloads/releases/latest)** · **[사용 설명서](https://filedesk.win/guide.html)** · **[앱 홈페이지](https://filedesk.win/)** · **[개인정보처리방침](https://filedesk.win/privacy.html)**
+**[일반판 다운로드](https://github.com/igomumugo/filedesk-downloads/releases/latest/download/FileDesk-macOS-Universal.dmg)** · **[사용 설명서](https://filedesk.win/guide.html)** · **[앱 홈페이지](https://filedesk.win/)** · **[개인정보처리방침](https://filedesk.win/privacy.html)**
 
 이 저장소는 FileDesk 설치 파일과 사용 안내를 공개하는 배포 전용 저장소입니다. 프로그램 소스와 개발 커밋 기록은 포함하지 않습니다. GitHub가 자동으로 표시하는 `Source code (zip/tar.gz)`는 이 저장소의 안내 파일이며, 앱 설치 파일이 아닙니다.
 
@@ -29,25 +29,20 @@
 
 폴더 동기화에서 건너뛴 충돌은 다음 비교에도 표시됩니다. 실행 취소는 원래 작업했던 파일인지 확인한 뒤 진행하며, 원격 파일의 편집 세션은 각각 추적합니다. [영어 앱 화면으로 보는 최신 기능](https://filedesk.win/features.html?lang=ko)
 
-## 다운로드 선택
+## 일반판 다운로드
 
-현재 앱 버전은 **1.24 (빌드 45)**입니다. macOS 14 이상이 필요합니다.
+**[FileDesk 일반판 다운로드](https://github.com/igomumugo/filedesk-downloads/releases/latest/download/FileDesk-macOS-Universal.dmg)** · [SHA-256 체크섬](https://github.com/igomumugo/filedesk-downloads/releases/latest/download/FileDesk-macOS-Universal.dmg.sha256)
 
-| 사용 환경 | 설치 파일 | 상태 |
-| --- | --- | --- |
-| Apple Silicon Mac (M1·M2·M3·M4 등) | `FileDesk-macOS-AppleSilicon.dmg` | 다운로드 제공 |
-| Intel Mac | `FileDesk-macOS-Intel.dmg` | 다운로드 제공 · Intel 하드웨어 실행 검증은 별도 필요 |
+macOS 14 이상이 필요합니다. Apple Silicon과 Intel Mac 모두 `FileDesk-macOS-Universal.dmg` 파일을 사용합니다. Developer ID 서명과 Apple 공증을 마쳤습니다. Intel Mac 실기기에서의 실행 검증은 아직 남아 있습니다.
 
-Mac의 ** → 이 Mac에 관하여**에서 칩 또는 프로세서를 확인할 수 있습니다. 최신 일반판 설치 파일과 SHA-256 체크섬은 [공식 릴리스](https://github.com/igomumugo/filedesk-downloads/releases/latest)에서 받을 수 있습니다. 이전 버전의 변경 내역은 [버전별 업데이트 기록](https://github.com/igomumugo/filedesk-downloads/releases)에서 확인할 수 있습니다.
+[최신 릴리스](https://github.com/igomumugo/filedesk-downloads/releases/latest) · [버전별 업데이트 기록](https://github.com/igomumugo/filedesk-downloads/releases)
 
 ## macOS 설치
 
-1. 사용 중인 Mac에 맞는 DMG를 내려받아 엽니다.
-2. `FileDesk.app`을 `Applications`(응용 프로그램) 폴더로 드래그합니다.
-3. 이미 설치된 앱을 바꾸는 경우 FileDesk를 종료한 뒤 교체합니다.
+1. 통합 DMG를 내려받아 엽니다.
+2. 기존 FileDesk를 교체하려면 먼저 앱을 종료합니다.
+3. `FileDesk.app`을 `Applications`(응용 프로그램) 폴더로 드래그합니다.
 4. 응용 프로그램 폴더에서 FileDesk를 실행합니다.
-
-이 배포본은 Apple 공증이 완료된 배포본이 아닙니다. macOS가 실행을 차단하면 다운로드 출처와 체크섬을 확인하고 Apple의 시스템 설정에서 제공하는 허용 절차를 사용하세요. 시스템 전체의 보안 기능을 끌 필요는 없습니다.
 
 ## 클라우드 연결 안내
 
@@ -61,7 +56,7 @@ Google Drive는 **공식 Google Drive for desktop 앱에 로그인한 뒤 FileDe
 
 일반판은 **개인의 비상업적 용도로 제공된 원본 그대로 무료 사용**할 수 있습니다. 기관·회사·학교·단체 및 상업적 목적의 사용에는 별도의 유료 이용 허락이 필요합니다. 프로그램·소스·문서·디자인의 수정·복제·재배포는 사용권에서 허용한 경우를 제외하고 금지됩니다.
 
-Pro는 별도 구매가 필요하며 **1기기 1라이선스** 원칙을 따릅니다. 현재 Pro는 출시 예정이며 공개 설치 파일을 제공하지 않습니다.
+Pro는 별도 구매가 필요하며 **1기기 1라이선스** 원칙을 따릅니다. Pro 설치 파일은 [공식 홈페이지](https://filedesk.win/?lang=ko#pro-download)에서 받을 수 있습니다.
 
 공개 다운로드는 오픈소스 라이선스 제공을 뜻하지 않습니다. 함께 포함된 외부 구성요소에는 각 구성요소의 라이선스가 적용됩니다. 자세한 내용은 [LICENSE](LICENSE)를 확인하세요.
 
